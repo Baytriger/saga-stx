@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --saga-bg: #f5f3ee;
+  --saga-surface: #ffffff;
+  --saga-surface-2: #fbfaf7;
+  --saga-ink: #201d1a;
+  --saga-ink-muted: #6b655c;
+  --saga-hairline: rgba(32, 29, 26, 0.1);
+  --saga-orange: #ff7a00;
+  --saga-orange-dim: rgba(255, 122, 0, 0.12);
+}
+
+[data-theme="dark"] {
+  --saga-bg: #080b0d;
+  --saga-surface: #101518;
+  --saga-surface-2: #141a1d;
+  --saga-ink: #f5f1e8;
+  --saga-ink-muted: #8d9598;
+  --saga-hairline: rgba(245, 241, 232, 0.09);
+  --saga-orange: #ff7a00;
+  --saga-orange-dim: rgba(255, 122, 0, 0.16);
+}
+
+* {
+  border-color: var(--saga-hairline);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--saga-bg);
+  color: var(--saga-ink);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--saga-hairline) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--saga-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--saga-orange-dim);
+  color: var(--saga-ink);
+}
